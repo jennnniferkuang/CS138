@@ -1,24 +1,26 @@
-CS138 Assgt 0
-=============
+CS138 Assignment 0
+==================
 
-The purpose of Assgt 0 is to get you to try out the tools.
-See the slides for more details.  Here are the basics of what to do:
+The purpose of Assignment 0 is to get you to try out the tools you'll be
+using throughout the term.  It is due by Friday of the first week; it's not
+worth any marks, but it won't take long to do and you'll be glad for the
+experience.
+
+Here is what you need to do.
 
 0. Get started:
-    - Use `ssh` or `putty` log into to the CS student server
-        - Then do this on the server:
+    - Open a web browser window with the URL 
+        <a target="_blank" href="https://git.uwaterloo.ca/cs138/2025">`https://git.uwaterloo.ca/cs138/2025`</a>.
+        Then look for the blue `Code` button; click and select the 
+        clipboard icon next to `Clone with SSH`.  This will put some text 
+        into your clipboard that you can paste.
+    - Using `ssh` or `putty` log into to the CS student server, then do this:
 	    ```
             $ cd
-            $ mkdir cs138-code
-            $ cd cs138-code
-            $ git clone URL-for-the-assgt0-repo assgt0
-            $ cd assgt0
+            $ git clone <PASTE-WHAT-YOU-JUST-COPIED> cs138-code
+            $ cd cs138-code/assgt0
 	    ```
-
-        - For Winter 2025, the URL for CS138 repository is <a
-          href="https://git.uwaterloo.ca/cs138/2025">
-          https://git.uwaterloo.ca/cs138/2025</a>
-        - Note that you can pick names other than `cs138-code` and `assgt0` for your own directories
+        Note that you can pick a name other than `cs138-code` if you want to.
 	- Use `VSCode` on your local machine (e.g., your laptop)
         - Install the SSH extension
         - Connect it to the CS student server
@@ -61,3 +63,8 @@ See the slides for more details.  Here are the basics of what to do:
 
 Once you're done you can see your results at <a href=https://marmoset.student.cs.uwaterloo.ca/> https://marmoset.student.cs.uwaterloo.ca/</a>.
     
+
+If you have any troubles (or spot any mistakes in the assignment
+instructions), please 
+<a target="_blank" href="https://piazza.com/class/m5fi1b8pj107f1">make a
+post to Piazza</a>.
