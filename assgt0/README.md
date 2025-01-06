@@ -15,7 +15,9 @@ See the slides for more details.  Here are the basics of what to do:
             $ cd assgt0
 	    ```
 
-        - For Winter 2025, the URL for the Assgt 0 skeleton code is <a href="https://git.uwaterloo.ca/cs138-2025/assgt0"> https://git.uwaterloo.ca/cs138-2025/assgt0</a>
+        - For Winter 2025, the URL for CS138 repository is <a
+          href="https://git.uwaterloo.ca/cs138/2025">
+          https://git.uwaterloo.ca/cs138/2025</a>
         - Note that you can pick names other than `cs138-code` and `assgt0` for your own directories
 	- Use `VSCode` on your local machine (e.g., your laptop)
         - Install the SSH extension
