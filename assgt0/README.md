@@ -53,13 +53,13 @@ Here is what you need to do.
 
 4. Now finally submit of your code to Marmoset
     - This can be done using the `marmoset_submit` script located on the student linux environment under the path `/u/cs_build/bin/marmoset_submit`
-    - To use this script run the command: `/u/cs_build/marmoset_submit <course_name> <project_name> <file1> <file2> ...`
+    - To use this script run the command: `/u/cs_build/bin/marmoset_submit <course_name> <project_name> <file1> <file2> ...`
         - For this course `<course_name>` will always be `cs138`
         - For Assgt 0, `<project_name>` should be `a0` (in the future this may look like `a1q1` or `a2q4`, you can check <a href=https://marmoset.student.cs.uwaterloo.ca/> https://marmoset.student.cs.uwaterloo.ca/</a> if you're not sure what a project is called)
         - `<file1> <file2> ...` should be a space-separated list of the names of the files you are submitting, and they should be in the current directory when you run the command (i.e. they should show up if you run the `ls` command)
             - For Assgt 0 you should submit `Factorial.cc` and `FactorialTest.cc`, you don't need to submit `Factorial.h`
             - If you are ever unsure what files to submit check the project description at <a href=https://marmoset.student.cs.uwaterloo.ca/> https://marmoset.student.cs.uwaterloo.ca/</a>
-    - TLDR; to submit Assgt 0, run `/u/cs_build/marmoset_submit cs138 a0 Factorial.cc FactorialTest.cc` from your `~/.../cs138-code/assgt0` directory
+    - TLDR; to submit Assgt 0, run `/u/cs_build/bin/marmoset_submit cs138 a0 Factorial.cc FactorialTest.cc` from your `~/.../cs138-code/assgt0` directory
 
 Once you're done you can see your results at <a href=https://marmoset.student.cs.uwaterloo.ca/> https://marmoset.student.cs.uwaterloo.ca/</a>.
     
