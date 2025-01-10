@@ -14,7 +14,7 @@ int factorial_iterative(int n) {
 // This code has a bug, so the tests will fail.
 int factorial_recursive(int n) {
     if (n == 0) {
-        return 0; // TODO 1: fix bug by returning 1 instead of 0
+        return 1; // TODO 1: fix bug by returning 1 instead of 0
     }
     return n * factorial_recursive(n - 1);
 }
