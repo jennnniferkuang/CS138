@@ -65,3 +65,7 @@ TEST(TestMemLeakFactorial, TwoIsGivenTwoIsExpected)
 /* ************************************************************** */
 
 
+TEST(TestUntestedFactorial, ThreeIsGivenSixIsExpected)
+{
+    EXPECT_EQ(6, factorial_memory_leak());
+}
