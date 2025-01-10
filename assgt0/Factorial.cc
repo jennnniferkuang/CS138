@@ -34,12 +34,12 @@ int factorial_memory_leak(int n) {
    
     // return the result (leak: but don't release the array memory)
     // TODO 2: comment out this line and uncomment the alternate ending
-    return leaky[0];
+    // return leaky[0];
 
     // TODO 2: uncomment this alternate ending that releases the array
-    //int result = leaky[0];
-    //delete [] leaky;
-    //return result;
+    int result = leaky[0];
+    delete [] leaky;
+    return result;
 }
 
 // There are no unit tests for this function,
