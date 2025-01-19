@@ -6,16 +6,16 @@ struct Node {
     Node *next;
 };
 
-Node *makeList(const std::vector<std::string> v);
+Node* makeList (const std::vector<std::string> v);
 
 std::string list2string (const Node *first);
 
-std::string pair2string (const Node *p1, const Node *p2);
+std::string pair2sortedString (const Node *p1, const Node *p2);
 
-Node *sortPair(Node *p1, Node *p2);
+Node* sortPair (Node *p1, Node *p2);
 
-Node *makePairList(const std::string s1, const std::string s2);
+Node* makeSortedPairList (const std::string s1, const std::string s2);
 
-Node *append(Node *p1, Node *p2);
+Node* append (Node *p1, Node *p2);
 
 void printReverseRecursive ();
