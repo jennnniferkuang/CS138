@@ -14,14 +14,6 @@ struct Stew {
 bool isValidStew(const Stew& s);
 bool isValidNode(const Node& n);
 
-// Note: initNode is just for convenience of test setup; the Node might not
-// be valid (well-formed) because validity depends on where the Node is
-// within the Stew.  So don't make calls to isValidNode from within these
-// initialization functions.
-void initNode(Node& n);
-void initNode(Node& n, std::string v);
-void initNode(Node& n, std::string v, Node* nxt, Node* prv);
-
 void initStew(Stew& q);
 bool isEmpty(const Stew& q);
 
