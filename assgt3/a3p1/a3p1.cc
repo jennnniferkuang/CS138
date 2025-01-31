@@ -6,28 +6,6 @@
 using namespace std;
 
 // provided for you
-void initNode(Node& n) {
-    initNode(n, "", nullptr, nullptr);
-}
-
-// provided for you
-void initNode(Node& n, string v) {
-    initNode(n, v, nullptr, nullptr);
-}
-
-// provided for you
-void initNode(Node& n, string v, Node* nxt, Node* prv) {
-    // no preconditions
-    // implementation
-    n.val = v;
-    n.next = nxt;
-    n.prev = prv;
-    // postconditions
-    // note: this node might not be wellformed now
-    // we might be in some intermediate state of a Stew operation
-}
-
-// provided for you
 void initStew(Stew& q) {
     // no preconditions
     // implementation
