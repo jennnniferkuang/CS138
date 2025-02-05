@@ -16,6 +16,7 @@ TEST(TestMakeList, SimpleList) {
     EXPECT_EQ("bob", out->next->val);
     EXPECT_TRUE(out->next->next == nullptr);
 }
+
 /* ************************************************************** */
 /* Tests for converting a simple list to a string                 */
 /* ************************************************************** */
@@ -23,6 +24,12 @@ TEST(TestList2String, SimpleList) {
     vector<string> input = {"alice", "bob"};
     Node *out = makeList(input);
     EXPECT_EQ("alice bob", list2string (out));
+}
+
+TEST(TestList2String, EmptyList) {
+    vector<string> input = {};
+    Node *out = makeList(input);
+    EXPECT_EQ("", list2string (out));
 }
 
 /* ************************************************************** */
@@ -47,11 +54,21 @@ TEST(TestPair2String, DeathTest) {
 /* ************************************************************** */
 /* Tests for sorting two nodes or two string                      */
 /* ************************************************************** */
-TEST(TestSorting, SimpleList) {
+TEST(TestSorting, SimpleList1) {
     Node *p1 = new Node;
     p1->val = "alpha";
     Node *p2 = new Node;
     p2->val = "omega";
+
+    EXPECT_EQ("alpha omega", list2string (makeSortedPairList("omega", "alpha")));
+    EXPECT_EQ("alpha omega", list2string (sortPair(p1, p2)));
+}
+
+TEST(TestSorting, SimpleList2) {
+    Node *p1 = new Node;
+    p1->val = "omega";
+    Node *p2 = new Node;
+    p2->val = "alpha";
 
     EXPECT_EQ("alpha omega", list2string (makeSortedPairList("omega", "alpha")));
     EXPECT_EQ("alpha omega", list2string (sortPair(p1, p2)));
@@ -69,9 +86,53 @@ TEST(TestAppending, SimpleList) {
                                makeList(list2))));
 }
 
+TEST(TestAppending, Empty1) {
+    vector<string> list1 = {};
+    vector<string> list2 = {"delta", "echo"};
+
+    EXPECT_EQ("delta echo",
+              list2string (append(makeList(list1),
+                               makeList(list2))));
+}
 
 /* ************************************************************** */
-/* MORE TESTS HERE                                                */
+/* Tests for recursively printing                                 */
 /* ************************************************************** */
 
+TEST(TestRecursive, SimpleList) {
+    streambuf *in_backup, *out_backup;
+    istringstream list("alpha baker charlie");
+    ostringstream output;
 
+    in_backup = cin.rdbuf();
+    out_backup = cout.rdbuf();
+
+    cin.rdbuf(list.rdbuf());
+    cout.rdbuf(output.rdbuf());
+
+    printReverseRecursive();
+
+    EXPECT_EQ("charlie\nbaker\nalpha\n", output.str());
+
+    cin.rdbuf(in_backup);
+    cout.rdbuf(out_backup);
+}
+
+TEST(TestRecursive, Empty) {
+    streambuf *in_backup, *out_backup;
+    istringstream list;
+    ostringstream output;
+
+    in_backup = cin.rdbuf();
+    out_backup = cout.rdbuf();
+
+    cin.rdbuf(list.rdbuf());
+    cout.rdbuf(output.rdbuf());
+
+    printReverseRecursive();
+
+    EXPECT_EQ("", output.str());
+
+    cin.rdbuf(in_backup);
+    cout.rdbuf(out_backup);
+}
