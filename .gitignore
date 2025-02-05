@@ -1,4 +1,5 @@
-*.log
-*.aux
-*.swp
-*.swo
+build
+*.gcno
+*.gcov
+*.gcda
+*.tar.gz
