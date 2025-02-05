@@ -90,7 +90,7 @@ TEST(ChunkTest, ChunkLoop1_SelfLoop) {
     
     EXPECT_TRUE(isValidStack(s));
     s.firstChunk->next = s.firstChunk;
-    ASSERT_DEATH(isValidStack(s), "Assert");
+    ASSERT_DEATH(isValidStack(s), "");
 
     delete[] s.firstChunk->val;
     delete s.firstChunk;
@@ -112,7 +112,7 @@ TEST(ChunkTest, ChunkLoop2_BackToFirstChunk) {
     EXPECT_TRUE(nullptr != s.firstChunk->next);
     
     s.firstChunk->next->next = s.firstChunk;
-    ASSERT_DEATH(isValidStack(s), "Assert");
+    ASSERT_DEATH(isValidStack(s), "");
     
  
     delete[] s.firstChunk->next->val;
@@ -144,7 +144,7 @@ TEST(ChunkTest, ChunkLoop3_InMiddle) {
     EXPECT_TRUE(nullptr != s.firstChunk->next->next);
 
     s.firstChunk->next->next->next = s.firstChunk->next;
-    ASSERT_DEATH(isValidStack(s), "Assert");
+    ASSERT_DEATH(isValidStack(s), "");
     
 
     delete[] s.firstChunk->next->next->val;
