@@ -48,6 +48,9 @@ TEST(StackForm, UnusedStackSlotsShouldNotHaveGhostValues) {
     initStack(5, s);
     s.firstChunk = createNewNodeChunk(5);
     s.topElt = 2;
+    s.firstChunk->val[0] = "0";
+    s.firstChunk->val[1] = "1";
+    s.firstChunk->val[2] = "2";
     s.firstChunk->val[s.topElt+1] = "ghost value should not be here";
     EXPECT_FALSE(isEmpty(s)); 
     EXPECT_DEATH(isValidStack(s), "");
