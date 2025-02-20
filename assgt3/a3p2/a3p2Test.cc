@@ -48,6 +48,9 @@ TEST(StackForm, UnusedStackSlotsShouldNotHaveGhostValues) {
     initStack(5, s);
     s.firstChunk = createNewNodeChunk(5);
     s.topElt = 2;
+    s.firstChunk->val[0] = "0";
+    s.firstChunk->val[1] = "1";
+    s.firstChunk->val[2] = "2";
     s.firstChunk->val[s.topElt+1] = "ghost value should not be here";
     EXPECT_FALSE(isEmpty(s)); 
     EXPECT_DEATH(isValidStack(s), "");
@@ -75,6 +78,86 @@ TEST(StackForm, SubsequentChunkShouldNotHaveUnusedSlots) {
     delete s.firstChunk;
 }
 
+/* ************************************************************** */
+/* Chunk Cycling Checks.                                          */
+/* ************************************************************** */
+
+
+TEST(ChunkTest, ChunkLoop1_SelfLoop) {
+    Stack s {};
+    initStack(1, s);
+    NodeChunk* newNode = createNewNodeChunk (1);
+    s.firstChunk = newNode;
+    newNode->val[0] = "1";
+    s.topElt = 0;
+    
+    EXPECT_TRUE(isValidStack(s));
+    s.firstChunk->next = s.firstChunk;
+    ASSERT_DEATH(isValidStack(s), "");
+
+    delete[] s.firstChunk->val;
+    delete s.firstChunk;
+    s.firstChunk = nullptr;
+}
+
+TEST(ChunkTest, ChunkLoop2_BackToFirstChunk) {
+    Stack s {};
+    initStack(1, s);
+    NodeChunk* newNode = createNewNodeChunk (1);
+    NodeChunk* newNode2 = createNewNodeChunk (1);
+    s.firstChunk = newNode2;
+    newNode2->next = newNode;
+    newNode->val[0] = "1";
+    newNode2->val[0] = "2";
+    s.topElt = 0;
+
+    EXPECT_TRUE(isValidStack(s));
+    EXPECT_TRUE(nullptr != s.firstChunk->next);
+    
+    s.firstChunk->next->next = s.firstChunk;
+    ASSERT_DEATH(isValidStack(s), "");
+    
+ 
+    delete[] s.firstChunk->next->val;
+    delete[] s.firstChunk->val;
+    delete s.firstChunk->next;
+    delete s.firstChunk;
+    s.firstChunk = nullptr;
+}
+
+
+TEST(ChunkTest, ChunkLoop3_InMiddle) {
+    Stack s {};
+    initStack(1, s);
+    NodeChunk* newNode = createNewNodeChunk (1);
+    NodeChunk* newNode2 = createNewNodeChunk (1);
+    NodeChunk* newNode3 = createNewNodeChunk(1);
+    s.firstChunk = newNode3;
+    newNode3->next = newNode2;
+    newNode2->next = newNode;
+    newNode->val[0] = "1";
+    newNode2->val[0] = "2";
+    newNode3->val[0] = "3";
+    s.topElt = 0;
+  
+    EXPECT_TRUE(isValidStack(s));
+   
+    EXPECT_TRUE(nullptr != s.firstChunk->next);
+  
+    EXPECT_TRUE(nullptr != s.firstChunk->next->next);
+
+    s.firstChunk->next->next->next = s.firstChunk->next;
+    ASSERT_DEATH(isValidStack(s), "");
+    
+
+    delete[] s.firstChunk->next->next->val;
+    delete[] s.firstChunk->next->val;
+    delete[] s.firstChunk->val;
+    delete s.firstChunk->next->next;
+    delete s.firstChunk->next;
+    delete s.firstChunk;
+    s.firstChunk = nullptr;
+}
 
 /* ************************************************************** */
 /* End-to-end testing                                             */
