@@ -13,6 +13,11 @@ TEST(StackForm, ChunkSizeAboveZero) {
     EXPECT_DEATH(isValidStack(s), "");
 }
 
+TEST(StackForm, ChunkSizeCannotBeZero) {
+    Stack s;
+    EXPECT_DEATH(initStack(0, s), "");
+}
+
 TEST(StackForm, TopEltGreaterThanChunkSize) {
     Stack s;
     s.chunkSize = 1;
@@ -171,6 +176,20 @@ TEST(EndToEnd, GivenOneItemIsPushedTheSameItemExpectedAtTop) {
     nuke(s);
 }
 
+TEST(EndToEnd, NewChunkCreatedOnOverflow) {
+    Stack s;
+    initStack(2, s);
+
+    push("alpha", s);
+    push("beta", s);
+    push("gamma", s); // Should create a new chunk
+
+    EXPECT_EQ(3, size(s));
+    EXPECT_EQ("gamma", top(s));
+
+    nuke(s);
+}
+
 TEST(EndToEnd, GivenTwoPushedElementsTheSecondItemExpectedAtTop) {
     Stack s;
     initStack (3,s);
@@ -234,4 +253,87 @@ TEST(EndToEnd, GivenTwoPushedElementsWhenSwapIsInvokedSwappedItemsExpectedFromTo
     EXPECT_EQ(expected, toString(s));
 
     nuke(s);
+}
+
+TEST(EndToEnd, PopUntilEmpty) {
+    Stack s;
+    initStack(3, s);
+
+    push("alpha", s);
+    push("beta", s);
+    pop(s);
+    pop(s);
+    
+    EXPECT_TRUE(isEmpty(s));
+    EXPECT_DEATH(top(s), "");
+
+    nuke(s);
+}
+
+TEST(EndToEnd, PopFromEmptyStack) {
+    Stack s;
+    initStack(3, s);
+    EXPECT_DEATH(pop(s), "");
+
+    nuke(s);
+}
+
+TEST(EndToEnd, SwapOnEmptyStack) {
+    Stack s;
+    initStack(3, s);
+    EXPECT_DEATH(swap(s), "");
+
+    nuke(s);
+}
+
+TEST(EndToEnd, SwapOnSingleElement) {
+    Stack s;
+    initStack(3, s);
+
+    push("alpha", s);
+    EXPECT_DEATH(swap(s), "");
+
+    nuke(s);
+}
+
+TEST(EndToEnd, SwapBetweenChunks) {
+    Stack s;
+    initStack(2, s);
+
+    push("alpha", s);
+    push("beta", s);
+    push("gamma", s); // Should create a new chunk
+
+    // cout << toString(s) << endl;
+    // cout << s.firstChunk->val[s.topElt] << endl;
+    // cout << s.firstChunk->next->val[s.chunkSize - 1] << endl;
+    swap(s);
+    string expected = "[beta, gamma, alpha]";
+    EXPECT_EQ(expected, toString(s));
+    // cout << s.firstChunk->val[s.topElt] << endl;
+    // cout << s.firstChunk->next->val[s.chunkSize - 1] << endl;
+
+    nuke(s);
+}
+
+/* ************************************************************** */
+/* Nuke testing                                                   */
+/* ************************************************************** */
+
+TEST(NukeTests, NukeOnEmptyStack) {
+    Stack s;
+    initStack(3, s);
+    EXPECT_NO_FATAL_FAILURE(nuke(s));
+}
+
+TEST(NukeTests, NukeWithMultipleChunks) {
+    Stack s;
+    initStack(2, s);
+
+    push("alpha", s);
+    push("beta", s);
+    push("gamma", s);
+
+    EXPECT_EQ(3, size(s));
+    EXPECT_NO_FATAL_FAILURE(nuke(s));
 }

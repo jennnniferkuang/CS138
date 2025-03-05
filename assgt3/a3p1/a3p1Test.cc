@@ -250,6 +250,7 @@ TEST(Front, GivenOneElementIsAddedToFrontThenExpectItAtBothEnds) {
     EXPECT_EQ(nullptr, s1.first->next);
     EXPECT_EQ(nullptr, s1.first->prev);
     EXPECT_EQ("alpha", s1.first->val);
+    nuke(s1);
 }
 
 TEST(Front, GivenOneElementIsAddedToFrontThenExpectItPeekingBothEnds) {
@@ -261,6 +262,7 @@ TEST(Front, GivenOneElementIsAddedToFrontThenExpectItPeekingBothEnds) {
     // this is "blackbox" test because we just use the API
     EXPECT_EQ("alpha", peekFront(s1));
     EXPECT_EQ("alpha", peekBack(s1));
+    nuke(s1);
 }
 
 TEST(Front, GivenAddLeaveThenExpectEmpty) {
@@ -284,6 +286,7 @@ TEST(Front, GivenThreeElementsAreAddedToFrontWhenLeaveFrontIsInvokedFirstIsExpec
     leaveFront(s1);
 
     EXPECT_EQ("beta", peekFront(s1));
+    nuke(s1);
 }
 
 TEST(Front, GivenThreeElementsAreAddedToFrontWhenLeaveFrontIsInvokedFirstIsExpectedToBeTheFirstOneThatAdded) {
@@ -297,6 +300,7 @@ TEST(Front, GivenThreeElementsAreAddedToFrontWhenLeaveFrontIsInvokedFirstIsExpec
     leaveFront(s1);
 
     EXPECT_EQ("alpha", peekBack(s1));
+    nuke(s1);
 }
 
 /* **** Back Tests ***** */
@@ -326,6 +330,7 @@ TEST(Back, GivenOneElementIsAddedToBackThenExpectItAtBothEnds) {
     EXPECT_EQ(nullptr, s1.first->next);
     EXPECT_EQ(nullptr, s1.first->prev);
     EXPECT_EQ("alpha", s1.first->val);
+    nuke(s1);
 }
 
 TEST(Back, GivenOneElementIsAddedToBackThenExpectItPeekingBothEnds) {
@@ -336,6 +341,7 @@ TEST(Back, GivenOneElementIsAddedToBackThenExpectItPeekingBothEnds) {
 
     EXPECT_EQ("alpha", peekFront(s1));
     EXPECT_EQ("alpha", peekBack(s1));
+    nuke(s1);
 }
 
 TEST(Back, GivenThreeElementsAreAddedToBackWhenLeaveBackIsInvokedLastIsExpectedToBeTheSecondOneThatAdded) {
@@ -349,6 +355,7 @@ TEST(Back, GivenThreeElementsAreAddedToBackWhenLeaveBackIsInvokedLastIsExpectedT
     leaveBack(s1);
 
     EXPECT_EQ("beta", peekBack(s1));
+    nuke(s1);
 }
 
 
@@ -378,6 +385,7 @@ TEST(ToString, GivenAnElementAddedWithAddFrontWhenToStringIsInvokedTheSameItemEx
 
     string expected = "[alpha]";
     EXPECT_EQ(expected, toString(s1, 'f'));
+    nuke(s1);
 }
 
 TEST(ToString, GivenAnElementAddedToFrontAndOneFromBackWhenReverseToStringIsInvokedFirstIsExpectedToBeAfterSecond) {
@@ -389,6 +397,7 @@ TEST(ToString, GivenAnElementAddedToFrontAndOneFromBackWhenReverseToStringIsInvo
 
     string expected = "[delta, alpha]";
     EXPECT_EQ(expected, toString(s1, 'r'));
+    nuke(s1);
 }
 
 TEST(ToString, GivenAnElementAddedToFrontAndOneFromBackWhenToStringIsInvokedSecondIsExpectedToBeAfterFirst) {
@@ -400,6 +409,7 @@ TEST(ToString, GivenAnElementAddedToFrontAndOneFromBackWhenToStringIsInvokedSeco
 
     string expected = "[alpha, delta]";
     EXPECT_EQ(expected, toString(s1, 'f'));
+    nuke(s1);
 }
 
 /* ***** Nuke ***** */
