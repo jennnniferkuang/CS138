@@ -9,7 +9,7 @@ struct SBLnode {
     SBLnode *left, *right;   // for  the BST operations
 };
 
-typedef SBLnode Q_Node;      // these will let you reuse your
+typedef SBLnode Qnode;      // these will let you reuse your
 typedef SBLnode BST_Node;    // Queue and BST functions as is
 typedef SBLnode* BST;
 struct Queue {
