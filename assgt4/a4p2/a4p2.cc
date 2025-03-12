@@ -48,11 +48,54 @@ void BST_print (const BST& root) {
 
 // Now you do this one ...
 void BST_remove (BST& root, std::string key) { 
-    cerr << "Error, couldn't find \"" << key << "\" in the BST\n";
-    assert(false);
+    // base case
+    if (!root){
+        cerr << "Error, couldn't find \"" << key << "\" in the BST\n";
+        assert(false);
+    }
+    // recursive case
+    if (key < root->key) {
+        BST_remove(root->left, key);
+    } else if (key > root->key) {
+        BST_remove(root->right, key);
+    } else { 
+        // Case 1: No children
+        if (!root->left && !root->right) {
+            delete root;
+            root = nullptr;
+        } 
+        // Case 2: One child (right)
+        else if (!root->left) {
+            BST temp = root;
+            root = root->right;
+            delete temp;
+        // Case 2: One child (left)
+        } else if (!root->right) {
+            BST temp = root;
+            root = root->left;
+            delete temp;
+        } 
+        // Case 3: Two children
+        else {
+            BST_Node* successor = root->right;
+            while (successor->left) {
+                successor = successor->left;
+            }
+            root->key = successor->key;
+            BST_remove(root->right, successor->key);
+        }
+    }
 }
 
 // ... and this one too
 void BST_nuke (BST & root) {
-    // TODO
+    // base case
+    if (!root){
+        return;
+    }
+    // recursive case
+    BST_nuke(root->left);
+    BST_nuke(root->right);
+    delete root;
+    root = nullptr;
 }

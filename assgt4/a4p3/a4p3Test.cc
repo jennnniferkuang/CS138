@@ -260,3 +260,93 @@ TEST(nukePub, givenThreeElementSBLExpectNukeCleansItUp) {
 //
 // Add your tests here  |
 //                      V
+
+
+// TEST(myTests, givenRootWithOneChildExpectChildRemainsRemovedCorrectly) {
+//     SBL sbl;
+//     SBL_init(sbl);
+//     SBL_arrive(sbl, "alice");
+//     SBL_arrive(sbl, "bob");
+//     SBL_arrive(sbl, "charlie");
+
+//     // Remove "alice"
+//     SBL_leave(sbl); 
+
+//     EXPECT_EQ(sbl.numElts, 2);
+//     EXPECT_EQ(SBL_toArrivalOrderString(sbl), "[bob, charlie]");
+//     EXPECT_EQ(SBL_toLexicographicalOrderString(sbl), "[bob, charlie]");
+
+//     SBL_nuke(sbl);
+// }
+
+TEST(myTests, givenMultipleElementsExpectHasCorrectResult) {
+    SBL sbl;
+    SBL_init(sbl);
+    SBL_arrive(sbl, "alice");
+    SBL_arrive(sbl, "bob");
+    SBL_arrive(sbl, "charlie");
+
+    EXPECT_TRUE(SBL_has(sbl, "alice"));
+    EXPECT_TRUE(SBL_has(sbl, "bob"));
+    EXPECT_TRUE(SBL_has(sbl, "charlie"));
+    EXPECT_FALSE(SBL_has(sbl, "david")); // Not in the list
+
+    SBL_nuke(sbl);
+}
+
+TEST(myTests, givenImbalancedBSTExpectCorrectOrder) {
+    SBL sbl;
+    SBL_init(sbl);
+    SBL_arrive(sbl, "mike");
+    SBL_arrive(sbl, "zack");
+    SBL_arrive(sbl, "john");
+    SBL_arrive(sbl, "anna");
+
+    EXPECT_EQ(SBL_toLexicographicalOrderString(sbl), "[anna, john, mike, zack]");
+
+    SBL_nuke(sbl);
+}
+
+TEST(myTests, givenRootNodeExpectCorrectRemoval) {
+    SBL sbl;
+    SBL_init(sbl);
+    SBL_arrive(sbl, "bob");
+    SBL_arrive(sbl, "alice");  // "alice" goes to the left of "bob" (leaf)
+    SBL_arrive(sbl, "charlie"); // "charlie" goes to the right of "bob" (leaf)
+
+    SBL_leave(sbl);  // Removes "bob" (who arrived first)
+
+    EXPECT_EQ(SBL_toLexicographicalOrderString(sbl), "[alice, charlie]");
+
+    SBL_nuke(sbl);
+}
+
+TEST(myTests, givenNodeWithOneChildExpectChildReplacement) {
+    SBL sbl;
+    SBL_init(sbl);
+    SBL_arrive(sbl, "bob");
+    SBL_arrive(sbl, "alice");  // "alice" is left of "bob"
+    SBL_arrive(sbl, "david");  // "david" is right of "bob"
+    SBL_arrive(sbl, "charlie");  // "charlie" is left of "david" (david has one child)
+
+    SBL_leave(sbl);  // Removes "bob" (who arrived first), "david" takes its place
+
+    EXPECT_EQ(SBL_toLexicographicalOrderString(sbl), "[alice, charlie, david]");
+
+    SBL_nuke(sbl);
+}
+
+TEST(myTests, givenNodeWithTwoChildrenExpectInorderSuccessorReplacement) {
+    SBL sbl;
+    SBL_init(sbl);
+    SBL_arrive(sbl, "mike");
+    SBL_arrive(sbl, "adam");  // Left of "mike"
+    SBL_arrive(sbl, "zach");  // Right of "mike"
+    SBL_arrive(sbl, "lucy");  // Left of "zach" (in-order successor of "mike")
+
+    SBL_leave(sbl);  // Removes "mike", "lucy" should take its place in BST
+
+    EXPECT_EQ(SBL_toLexicographicalOrderString(sbl), "[adam, lucy, zach]");
+
+    SBL_nuke(sbl);
+}

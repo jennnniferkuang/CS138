@@ -49,3 +49,164 @@ TEST(nukePub, givenOneElementBSTExpectNukeCleansUp) {
 //
 // Add your tests here  |
 //                      V
+
+
+TEST(myRemoveTests, givenThreeElementBSTRemoveLeafExpectLeafRemoved){
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "B");
+    BST_insert(bst, "A");
+    BST_insert(bst, "C");
+
+    // remove leaf node
+    BST_remove(bst, "A");
+    EXPECT_FALSE(BST_has(bst, "A"));
+
+    // manual clear
+    BST_remove(bst, "B");
+    BST_remove(bst, "C");
+}
+
+TEST(myRemoveTests, givenRootWithOneChildExpectChildBecomesRoot){
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "A");
+    BST_insert(bst, "B");
+    
+    // remove root node
+    BST_remove(bst, "A");
+    EXPECT_FALSE(BST_has(bst, "A"));
+    EXPECT_TRUE(BST_has(bst, "B"));
+
+    // manual clear
+    BST_remove(bst, "B");
+}
+
+TEST(myRemoveTests, givenParentWithTwoChildrenExpectBothChildrenRemain){
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "B");
+    BST_insert(bst, "A");
+    BST_insert(bst, "C");
+
+    // remove parent node
+    BST_remove(bst, "B");
+    EXPECT_FALSE(BST_has(bst, "B"));
+    EXPECT_TRUE(BST_has(bst, "A"));
+    EXPECT_TRUE(BST_has(bst, "C"));
+
+    // manual clear
+    BST_remove(bst, "A");
+    BST_remove(bst, "C");
+}
+
+TEST(myRemoveTests, givenParentWithTwoChildrenExpectSuccessorReplacement) {
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "M");
+    BST_insert(bst, "B");
+    BST_insert(bst, "Z");
+    BST_insert(bst, "A");
+    BST_insert(bst, "C");
+
+    // Remove parent
+    BST_remove(bst, "B");
+    EXPECT_FALSE(BST_has(bst, "B"));
+    EXPECT_TRUE(BST_has(bst, "A"));
+    EXPECT_TRUE(BST_has(bst, "C"));
+
+    // manual clear
+    BST_remove(bst, "A");
+    BST_remove(bst, "C");
+    BST_remove(bst, "M");
+    BST_remove(bst, "Z");
+}
+
+TEST(myRemoveTests, givenParentWithTwoChildrenExpectSuccessorHasRightSubtree) {
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "M");
+    BST_insert(bst, "B");
+    BST_insert(bst, "Z");
+    BST_insert(bst, "A");
+    BST_insert(bst, "D");
+    BST_insert(bst, "C");
+    BST_insert(bst, "E");
+
+    // Remove parent
+    BST_remove(bst, "B");
+    EXPECT_FALSE(BST_has(bst, "B"));
+    EXPECT_TRUE(BST_has(bst, "A"));
+    EXPECT_TRUE(BST_has(bst, "D"));
+    EXPECT_TRUE(BST_has(bst, "C"));
+    EXPECT_TRUE(BST_has(bst, "E"));
+
+    // manual clear
+    BST_remove(bst, "M");
+    BST_remove(bst, "Z");
+    BST_remove(bst, "A");
+    BST_remove(bst, "D");
+    BST_remove(bst, "C");
+    BST_remove(bst, "E");
+}
+
+TEST(myRemoveTests, givenNonExistentNodeExpectTreeUnchanged) {
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "B");
+    BST_insert(bst, "A");
+    BST_insert(bst, "C");
+
+    // Attempt to remove a node that doesn’t exist
+    EXPECT_DEATH(BST_remove(bst, "X"), "Error, couldn't find \"X\" in the BST");
+    EXPECT_TRUE(BST_has(bst, "A"));
+    EXPECT_TRUE(BST_has(bst, "B"));
+    EXPECT_TRUE(BST_has(bst, "C"));
+
+    // manual clear
+    BST_remove(bst, "A");
+    BST_remove(bst, "B");
+    BST_remove(bst, "C");
+}
+
+TEST(myNukeTests, givenLargeTreeExpectNukeCleansUp){
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "M");
+    BST_insert(bst, "B");
+    BST_insert(bst, "Z");
+    BST_insert(bst, "A");
+    BST_insert(bst, "C");
+    BST_insert(bst, "Y");
+    BST_insert(bst, "X");
+
+    // nuke clear
+    BST_nuke(bst);
+    EXPECT_TRUE(BST_isEmpty(bst));
+}
+
+TEST(myNukeTests, givenOnlyLeftChildrenExpectNukeCleansUp) {
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "D");
+    BST_insert(bst, "C");
+    BST_insert(bst, "B");
+    BST_insert(bst, "A");
+
+    // Nuke tree
+    BST_nuke(bst);
+    EXPECT_TRUE(BST_isEmpty(bst));
+}
+
+TEST(myNukeTests, givenOnlyRightChildrenExpectNukeCleansUp) {
+    BST bst;
+    BST_init(bst);
+    BST_insert(bst, "A");
+    BST_insert(bst, "B");
+    BST_insert(bst, "C");
+    BST_insert(bst, "D");
+
+    // Nuke tree
+    BST_nuke(bst);
+    EXPECT_TRUE(BST_isEmpty(bst));
+}

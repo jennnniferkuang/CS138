@@ -223,3 +223,82 @@ TEST(nukePub, givenTheeElementPQExpectNukeCleansUp) {
 //
 // Add your tests here  |
 //                      V
+
+
+TEST(myTests, enterIntoExistingPriorityExpectAtEndOfExistingPriority) {
+    PQ pq;
+    PQ_init(pq);
+    PQ_enter(pq, "a", 2);
+    PQ_enter(pq, "b", 1);
+    PQ_enter(pq, "c", 1);
+
+    // Check the first PQnode
+    EXPECT_EQ(pq->priority, 1);
+    EXPECT_NE(pq->q.first, pq->q.last);
+    ASSERT_NE(pq->q.first, nullptr);
+    EXPECT_EQ(pq->q.first->val, "b");
+    EXPECT_EQ(pq->q.last->val, "c");
+    EXPECT_EQ(pq->q.first->next->val, "c");
+    ASSERT_NE(pq->next, nullptr);
+
+    // Check the second PQnode
+    PQ pq2 = pq->next;
+    EXPECT_EQ(pq2->priority, 2);
+    EXPECT_EQ(pq2->q.first, pq2->q.last);
+    ASSERT_NE(pq2->q.first, nullptr);
+    EXPECT_EQ(pq2->q.first->val, "a");
+    EXPECT_EQ(pq2->q.first->next, nullptr);
+    ASSERT_EQ(pq2->next, nullptr);
+
+    // delete the PQ manually
+    delete pq2->q.first;
+    delete pq2;
+    delete pq->q.first;
+    delete pq->q.last;
+    delete pq;
+}
+
+TEST(myTests, givenNegativePriorityExpectNoDeathSize) {
+    PQ pq;
+    PQ_init(pq);
+    PQ_enter(pq, "a", 2);
+    PQ_enter(pq, "b", 1);
+    PQ_enter(pq, "c", 1);
+
+    // Check non-existent priority
+    EXPECT_EQ(PQ_sizeByPriority(pq, -1), 0);
+
+    // delete the PQ manually
+    delete pq->next->q.first;
+    delete pq->next;
+    delete pq->q.first;
+    delete pq->q.last;
+    delete pq;
+}
+
+TEST(myTests, givenNonEmptyPQExpectNumberOfPriorities) {
+    PQ pq;
+    PQ_init(pq);
+    PQ_enter(pq, "a", 2);
+    PQ_enter(pq, "b", 1);
+    PQ_enter(pq, "c", 1);
+
+    // Check number of priorities
+    EXPECT_EQ(PQ_numPriorities(pq), 2);
+
+    // delete the PQ manually
+    delete pq->next->q.first;
+    delete pq->next;
+    delete pq->q.first;
+    delete pq->q.last;
+    delete pq;
+}
+
+TEST(myTests, givenEmptyPQExpectNukeNoError) {
+    PQ pq;
+    PQ_init(pq);
+
+    // expect no change
+    EXPECT_NO_FATAL_FAILURE(PQ_nuke(pq));
+    EXPECT_TRUE(PQ_isEmpty(pq));
+}
