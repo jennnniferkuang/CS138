@@ -27,6 +27,8 @@ class LexTree {
         bool isValid () const;
         // void yourFunction(std::string example) const;
         // ... etc ...
+        bool isValidHelper() const;
+        void toStringHelper(std::string& result, std::string& currentWord) const;
 
     // Friends
     FRIEND_TEST(defaultCtorPub, defaultCtorShouldMakeEmptyLex);
