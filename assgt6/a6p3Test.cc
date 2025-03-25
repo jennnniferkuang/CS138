@@ -20,7 +20,7 @@ TEST(scrabbleValueCharPub, testAFewChars) {
 }
 
 TEST(scrabbleValueCharPub, testNonLetterCharacterGivesCorrectDeath) {
-    EXPECT_DEATH(scrabbleValue('1'), "Error: Recieved non-alphabetical character \'1\'");
+    EXPECT_DEATH(scrabbleValue('1'), "Error: Received non-alphabetical character \'1\'");
 }
 
 TEST(scrabbleValueStringPub, testEmptyStringHasValueZero) {
@@ -28,7 +28,7 @@ TEST(scrabbleValueStringPub, testEmptyStringHasValueZero) {
 }
 
 TEST(scrabbleValueStringPub, testNonLetterCharacterGivesCorrectDeath) {
-    EXPECT_DEATH(scrabbleValue("2"), "Error: Recieved non-alphabetical character \'2\'");
+    EXPECT_DEATH(scrabbleValue("2"), "Error: Received non-alphabetical character \'2\'");
 }
 
 TEST(bestScrabbleWordPub, bestWordThatCanBeMadeFromNothingIsNothing) {
@@ -36,5 +36,5 @@ TEST(bestScrabbleWordPub, bestWordThatCanBeMadeFromNothingIsNothing) {
 }
 
 TEST(bestScrabbleWordPub, testNonLetterCharacterGivesCorrectDeath) {
-    EXPECT_DEATH(bestScrabbleWord("3"), "Error: Recieved non-alphabetical character \'3\'");
+    EXPECT_DEATH(bestScrabbleWord("3"), "Error: Received non-alphabetical character \'3\'");
 }
