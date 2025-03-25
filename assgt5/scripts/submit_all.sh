@@ -18,7 +18,7 @@ if [ ! -f /u/cs_build/bin/marmoset_submit ] ; then
     exit 1
 fi
 
-source helper/variables.sh $1
+source helper/variables.sh 1
 
 echo
 echo Submitting to Marmoset!
@@ -28,4 +28,4 @@ cd ../${ASSIGNMENT}p1/
 /u/cs_build/bin/marmoset_submit cs138 ${ASSIGNMENT}p1c ${ASSIGNMENT}p1.cc
 cd ../${ASSIGNMENT}p2/
 /u/cs_build/bin/marmoset_submit cs138 ${ASSIGNMENT}p2t ${ASSIGNMENT}p2Test.cc
-/u/cs_build/bin/marmoset_submit cs138 ${ASSIGNMENT}p2c ${ASSIGNMENT}p2.cc ${ASSIGNMENT}p1.h
+/u/cs_build/bin/marmoset_submit cs138 ${ASSIGNMENT}p2c ${ASSIGNMENT}p2.cc ${ASSIGNMENT}p2.h
