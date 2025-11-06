@@ -53,3 +53,29 @@ TEST(insertPub, testInsertSimpleFile) {
                       to_string((int)'t' + (int)'w' + (int)'o') + ": two\n";
     EXPECT_EQ(ht.toString(), expected);
 }
+
+TEST(SimpleHashTablePub, testInsertCollisionOneBucket) {
+    SimpleHashTable ht{1};
+    ht.insert("one");
+    ht.insert("two");
+
+    string expected = to_string(0) + ": two one\n";
+    EXPECT_EQ(ht.toString(), expected);
+    EXPECT_EQ(ht.lookup("one"), true);
+    EXPECT_EQ(ht.lookup("two"), true);
+}
+
+TEST(SimpleHashTablePub, testRemoveCollisionOneBucket) {
+    SimpleHashTable ht{1};
+    ht.insert("one");
+    ht.insert("two");
+    ht.insert("three");
+    ht.remove("one");
+    ht.remove("two");
+
+    string expected = "0: three\n";
+    EXPECT_EQ(ht.toString(), expected);
+    EXPECT_EQ(ht.lookup("one"), false);
+    EXPECT_EQ(ht.lookup("two"), false);
+    EXPECT_EQ(ht.lookup("three"), true);
+}

@@ -38,3 +38,43 @@ TEST(bestScrabbleWordPub, bestWordThatCanBeMadeFromNothingIsNothing) {
 TEST(bestScrabbleWordPub, testNonLetterCharacterGivesCorrectDeath) {
     EXPECT_DEATH(bestScrabbleWord("3"), "Error: Received non-alphabetical character \'3\'");
 }
+
+TEST(bestScrabbleWordPub, testBestWordFromUniqueLowercaseLetters){
+    EXPECT_EQ(bestScrabbleWord("a"), "");
+    EXPECT_EQ(bestScrabbleWord("ab"), "ab");
+    EXPECT_EQ(bestScrabbleWord("abc"), "cab");
+    EXPECT_EQ(bestScrabbleWord("abcd"), "cab");
+    EXPECT_EQ(bestScrabbleWord("abcde"), "cab");
+    EXPECT_EQ(bestScrabbleWord("abcdef"), "decaf");
+}
+
+TEST(bestScrabbleWordPub, testNonLetterChracterInMiddle){
+    EXPECT_DEATH(bestScrabbleWord("ab2cd"), "Error: Received non-alphabetical character \'2\'");
+}
+
+TEST(bestScrabbleWordPub, testNonLetterCharacterAtEnd) {
+    EXPECT_DEATH(bestScrabbleWord("abc3"), "Error: Received non-alphabetical character \'3\'");
+}
+
+TEST(bestScrabbleWordPub, testDuplicateLetters){
+    EXPECT_EQ(bestScrabbleWord("aab"), "aba");
+    EXPECT_EQ(bestScrabbleWord("aabb"), "abba");
+    EXPECT_EQ(bestScrabbleWord("abbccc"), "cab");
+}
+
+TEST(bestScrabbleWordPub, testMixedCapitalizationLetters){
+    EXPECT_EQ(bestScrabbleWord("AbCde"), "CAb");
+    EXPECT_EQ(bestScrabbleWord("abcdeF"), "Faced");
+
+    EXPECT_EQ(bestScrabbleWord("aaB"), "Baa");
+    EXPECT_EQ(bestScrabbleWord("abBCcc"), "Cab");
+    EXPECT_EQ(bestScrabbleWord("abBcCc"), "cab");
+}
+
+TEST(scrabbleValueCharPub, testAllValueGroups) {
+    EXPECT_EQ(scrabbleValue('d'), 2);
+    EXPECT_EQ(scrabbleValue('f'), 4);
+    EXPECT_EQ(scrabbleValue('k'), 5);
+    EXPECT_EQ(scrabbleValue('j'), 8);
+    EXPECT_EQ(scrabbleValue('q'), 10);
+}
